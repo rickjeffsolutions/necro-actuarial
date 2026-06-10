@@ -1,0 +1,95 @@
+# necro-actuarial .gitignore
+# started this file after the march incident. you know the one.
+# Rashida almost killed me when she saw the slack notification
+
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# jupyter / model stuff
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# model checkpoints — these are HUGE do not commit
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+model_weights/
+runs/
+outputs/
+# srsly the last one was 4.2gb and gitlab rejected the push at 2am
+# and i had to rewrite history. never again.
+
+# CDC data dumps (also HIPAA-adjacent, legal said don't)
+data/raw/
+data/cdc_*/
+*.csv.gz
+cdc_dump_*.csv
+wonder_export_*.txt
+nvss_*.dat
+# TODO: ask Tomasz if the 2022 vintage data is cleared for repo yet — ticket NEC-114
+
+# funeral home credentials (the march thing)
+# por favor nunca mas
+credentials/
+secrets/
+*.credentials.json
+funeral_home_api_keys.py
+fh_tokens_*.env
+config/prod_keys.py
+# ugh
+.env
+.env.local
+.env.production
+# auch nicht das:
+*.pem
+*.key
+id_rsa*
+
+# pricing engine artifacts
+pricing_cache/
+actuarial_tables_local/
+*.actuarial.bin
+temp_rate_tables/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+
+# editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# logs
+logs/
+*.log
+nohup.out
+# 不要提交这些日志，里面有 pii
+
+# test outputs
+test_results/
+coverage/
+.coverage
+htmlcov/
+
+# misc
+scratch/
+personal_notes/
+# CR-2291 — waiting on compliance sign-off before we can remove the scratch dir rule
